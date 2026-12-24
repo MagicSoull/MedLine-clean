@@ -38,7 +38,7 @@ class ProfileUpdateTest extends TestCase
         $this->assertNull($user->email_verified_at);
     }
 
-    public function test_email_is_stored_in_lowercase_so_the_user_can_still_log_in(): void
+    public function test_email_is_stored_in_lowercase_without_changing_login(): void
     {
         $user = User::factory()->create();
 
@@ -55,7 +55,7 @@ class ProfileUpdateTest extends TestCase
         $this->post(route('logout'));
 
         $this->post(route('login.store'), [
-            'email' => 'Test@Example.com',
+            'login' => $user->login,
             'password' => 'password',
         ]);
 
